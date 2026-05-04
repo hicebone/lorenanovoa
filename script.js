@@ -1,8 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const navCollapse = document.querySelector(".navbar-collapse");
-  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+  const navLinks = document.querySelectorAll('a[href^="#"]');
   const revealItems = document.querySelectorAll(".reveal");
-  const contactForm = document.getElementById("contactForm");
 
   navLinks.forEach((link) => {
     link.addEventListener("click", () => {
@@ -12,31 +11,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.16 }
-  );
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.16 }
+    );
 
-  revealItems.forEach((item) => revealObserver.observe(item));
-
-  contactForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const button = contactForm.querySelector("button[type='submit']");
-    if (!button) return;
-
-    const original = button.textContent;
-    button.textContent = "Listo, falta conectar el envío";
-    button.disabled = true;
-
-    window.setTimeout(() => {
-      button.textContent = original;
-      button.disabled = false;
-    }, 2200);
-  });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
 });
