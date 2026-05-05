@@ -150,6 +150,29 @@ a {
 .products-section {
   background: linear-gradient(180deg, #fff, var(--pink-100));
   padding-top: 0.5rem;
+  position: relative;
+}
+
+.products-link-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  pointer-events: auto;
+  padding: 1rem 1rem 0 1rem;
+}
+
+.products-link-overlay span {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--pink-400);
+  border: 1px solid rgba(245, 123, 164, 0.26);
+  box-shadow: var(--shadow);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font-weight: 800;
+  font-size: 0.85rem;
 }
 
 .product-panel {
@@ -161,6 +184,8 @@ a {
     radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.58), transparent 15%),
     linear-gradient(180deg, #f9c5d5, #f9b9ce);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  position: relative;
+  z-index: 1;
 }
 
 .product-circle {
@@ -177,6 +202,27 @@ a {
   gap: 0.7rem;
   padding: 1.1rem;
 }
+
+.product-animate {
+  opacity: 0;
+  transform: translateY(22px) scale(0.92);
+  transition: opacity 560ms ease, transform 560ms ease, box-shadow 180ms ease;
+}
+
+.product-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.product-panel .col:nth-child(1) .product-animate { transition-delay: 0ms; }
+.product-panel .col:nth-child(2) .product-animate { transition-delay: 70ms; }
+.product-panel .col:nth-child(3) .product-animate { transition-delay: 140ms; }
+.product-panel .col:nth-child(4) .product-animate { transition-delay: 210ms; }
+.product-panel .col:nth-child(5) .product-animate { transition-delay: 280ms; }
+.product-panel .col:nth-child(6) .product-animate { transition-delay: 350ms; }
+.product-panel .col:nth-child(7) .product-animate { transition-delay: 420ms; }
+.product-panel .col:nth-child(8) .product-animate { transition-delay: 490ms; }
+.product-panel .col:nth-child(9) .product-animate { transition-delay: 560ms; }
 
 .product-circle span {
   order: -1;
@@ -453,6 +499,12 @@ a {
 
   .product-panel {
     padding-inline: 1rem;
+  }
+
+  .products-link-overlay {
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 0.75rem;
   }
 
   .contact-orb {
